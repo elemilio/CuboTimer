@@ -6,4 +6,6 @@ Cada push a `main` compila el APK en GitHub Actions (artefacto `CuboTimer`).
 
 ## Licencia
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md). Puedes usar, estudiar, modificar y redistribuir el código para cualquier fin **no comercial**, siempre que mantengas la licencia y el aviso de copyright. No está permitido usarlo con fines comerciales, como venderlo o publicarlo como app de pago.
+Copyright (C) 2026 Emilio
+
+Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la [GNU General Public License v3.0](LICENSE) publicada por la Free Software Foundation. Cualquier versión modificada o redistribuida, incluida una de pago, debe publicarse con su código fuente bajo la misma licencia.
