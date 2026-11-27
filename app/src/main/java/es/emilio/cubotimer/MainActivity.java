@@ -297,7 +297,9 @@ public class MainActivity extends Activity implements StackmatPad.Listener {
     public boolean dispatchTouchEvent(MotionEvent e) {
         int a = e.getActionMasked();
         if (st == St.RUNNING) {
-            if (a == MotionEvent.ACTION_DOWN || a == MotionEvent.ACTION_POINTER_DOWN) stopSolve(e.getEventTime());
+            if (a == MotionEvent.ACTION_DOWN || a == MotionEvent.ACTION_POINTER_DOWN) {
+                if (!optTwoHands || bothHalvesTouched(e)) stopSolve(e.getEventTime());
+            }
             return true;
         }
         if (st == St.STOPPED) {
@@ -305,6 +307,16 @@ public class MainActivity extends Activity implements StackmatPad.Listener {
             return true;
         }
         return super.dispatchTouchEvent(e);
+    }
+
+    /** Modo stackmat: hay al menos un dedo en cada mitad de la pantalla. */
+    private boolean bothHalvesTouched(MotionEvent e) {
+        float half = getWindow().getDecorView().getWidth() / 2f;
+        boolean l = false, r = false;
+        for (int i = 0; i < e.getPointerCount(); i++) {
+            if (e.getX(i) < half) l = true; else r = true;
+        }
+        return l && r;
     }
 
     @Override
@@ -400,7 +412,7 @@ public class MainActivity extends Activity implements StackmatPad.Listener {
                 break;
             case RUNNING:
                 color = C_TEXT;
-                hint = optFocus ? "" : "Toca para parar";
+                hint = optFocus ? "" : optTwoHands ? "Pon las dos manos para parar" : "Toca para parar";
                 break;
             case STOPPED:
                 color = C_TEXT;
