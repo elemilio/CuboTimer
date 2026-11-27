@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+def ksFile = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace = 'es.emilio.cubotimer'
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = 'es.emilio.cubotimer'
+        minSdk = 26
+        targetSdk = 35
+        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer
+        versionName = "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile) {
+                storeFile = file(ksFile)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "cubotimer"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
